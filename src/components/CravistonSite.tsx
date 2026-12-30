@@ -373,7 +373,7 @@ export default function CravistonSite() {
     "rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 px-6 py-3.5 font-black text-[#fff3e2] transition hover:scale-[1.03] hover:bg-white/10";
 
   return (
-    <div className="relative min-h-screen text-[#fff3e2]">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden overflow-x-clip text-[#fff3e2]">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0"
@@ -440,11 +440,11 @@ export default function CravistonSite() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-32 sm:px-6">
+      <main className="relative z-10 mx-auto w-full min-w-0 max-w-6xl overflow-x-clip px-4 pb-32 sm:px-6">
         {view === "home" && (
           <>
-            <section className="grid items-center gap-10 pt-10 lg:grid-cols-2 lg:pt-16">
-              <div className="anim-rise">
+            <section className="grid min-w-0 items-center gap-10 pt-10 lg:grid-cols-2 lg:pt-16">
+              <div className="anim-rise min-w-0">
                 <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 px-3.5 py-1.5 text-xs font-black tracking-wide text-[#ffb347]">
                   <span
                     className={`anim-pulse-dot h-2 w-2 rounded-full ${status.open ? "bg-emerald-400" : "bg-red-400"}`}
@@ -515,7 +515,7 @@ export default function CravistonSite() {
                 </button>
               </div>
 
-              <div className="anim-rise relative mx-auto w-full max-w-md lg:max-w-none">
+              <div className="anim-rise relative mx-auto w-full min-w-0 max-w-md lg:max-w-none">
                 <div
                   aria-hidden="true"
                   className="anim-spin-slow absolute left-1/2 top-1/2 aspect-square w-[92%] rounded-full border border-dashed border-[#ffb347]/40"
@@ -549,7 +549,7 @@ export default function CravistonSite() {
 
             <div
               aria-hidden="true"
-              className="mt-14 overflow-hidden rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 py-2.5"
+              className="mt-14 max-w-full overflow-hidden rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 py-2.5"
             >
               <div className="anim-marquee font-display flex w-max gap-8 whitespace-nowrap text-xl tracking-wider text-[#ffb347]">
                 {[0, 1].map((copy) => (
