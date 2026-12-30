@@ -1,53 +1,59 @@
+import { Flame, Heart, Package, Wallet } from "lucide-react";
 
-import { Flame, Target, Package, Star } from "lucide-react"
+const POINTS = [
+  {
+    icon: <Flame className="h-10 w-10" />,
+    title: "Always fresh",
+    text: "We cook when you order. No batch cooking and no waiting under a lamp.",
+  },
+  {
+    icon: <Heart className="h-10 w-10" />,
+    title: "Loaded with love",
+    text: "Generous fillings in every bite, from triple chocolate to mango cream.",
+  },
+  {
+    icon: <Package className="h-10 w-10" />,
+    title: "Packed with care",
+    text: "Packaging picked to protect the crisp bite through every minute of delivery.",
+  },
+  {
+    icon: <Wallet className="h-10 w-10" />,
+    title: "Honest prices",
+    text: "Family treat at a student friendly price, with waffles starting at ₹119.",
+  },
+];
 
 export default function WhyUs() {
-  const points = [
-    {
-      icon: <Flame className="w-10 h-10 md:w-12 md:h-12" />,
-      title: "Always Fresh",
-      text: "We cook when you order. No batch cooking, no waiting. Fresh from the iron to your doorstep."
-    },
-    {
-      icon: <Target className="w-10 h-10 md:w-12 md:h-12" />,
-      title: "Obsessive Quality",
-      text: "Premium ingredients, real cheese, fresh produce, in-house batter. We don't settle for less."
-    },
-    {
-      icon: <Package className="w-10 h-10 md:w-12 md:h-12" />,
-      title: "Packed to Perfection",
-      text: "Packaging designed to keep food crispy through every minute of delivery. No soggy sandwiches here."
-    },
-    {
-      icon: <Star className="w-10 h-10 md:w-12 md:h-12" />,
-      title: "Top Rated",
-      text: "Consistently 4.5+ stars on Zomato. Customers keep coming back for the Craviston hit."
-    }
-  ]
-
   return (
-    <section id="why-us" className="py-24 px-6 bg-secondary text-secondary-foreground relative overflow-hidden">
-      <div className="max-w-7xl mx-auto relative z-10">
-        <h2 className="font-headline text-6xl md:text-9xl tracking-tighter text-center mb-16 md:mb-20 reveal-on-scroll">WHY CRAVISTON</h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {points.map((p, idx) => (
+    <section
+      id="why-us"
+      className="relative overflow-hidden bg-[#1c100a] px-5 py-24 text-[#f8e9d4] md:px-10"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(212,77,37,0.2),transparent_42%)]" />
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <h2 className="reveal-on-scroll text-center font-headline text-6xl tracking-tight md:text-9xl">
+          WHY <span className="text-[#f5a623]">CRAVISTON</span>
+        </h2>
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {POINTS.map((point, index) => (
             <div
-              key={idx}
-              className="group bg-background/5 p-8 md:p-10 rounded-[2.5rem] md:rounded-[3rem] border-2 border-primary/10 hover:border-primary transition-all duration-500 hover:shadow-[0_30px_60px_-15px_rgba(212,77,37,0.2)] reveal-on-scroll flex flex-col items-center text-center"
-              style={{ transitionDelay: `${idx * 0.1}s` }}
+              key={point.title}
+              className="reveal-on-scroll group rounded-[2rem] border border-white/12 bg-white/[0.055] p-8 text-center shadow-[0_25px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:-translate-y-2 hover:border-[#f5a623]/70"
+              style={{ transitionDelay: `${index * 0.07}s` }}
             >
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-primary/10 rounded-2xl md:rounded-3xl flex items-center justify-center text-primary mb-6 md:mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-500 shadow-2xl">
-                {p.icon}
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-[#f5a623]/15 text-[#f5a623] shadow-[0_0_32px_rgba(245,166,35,0.25)] transition duration-500 group-hover:scale-110 group-hover:bg-[#f5a623] group-hover:text-[#2a1408]">
+                {point.icon}
               </div>
-              <h3 className="font-headline text-3xl md:text-4xl mb-4 md:mb-6 tracking-wide group-hover:text-primary transition-colors">{p.title}</h3>
-              <p className="font-body text-white text-base md:text-lg leading-relaxed opacity-90">
-                {p.text}
+              <h3 className="font-headline text-3xl tracking-wide">
+                {point.title}
+              </h3>
+              <p className="mt-3 font-body leading-relaxed text-[#f8e9d4]/75">
+                {point.text}
               </p>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

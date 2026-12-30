@@ -1,59 +1,125 @@
-
-import { Instagram, Facebook } from "lucide-react"
-import Logo from "@/components/Logo"
-
-const ZOMATO_URL = "https://www.zomato.com/mumbai/craviston-gokuldham?amp=1"
-const SWIGGY_URL = "https://www.swiggy.com/city/mumbai/craviston-palava-city-rest1395661"
-const INSTAGRAM_URL = "https://www.instagram.com/craviston/"
-const FACEBOOK_URL = "https://www.facebook.com/people/Craviston/61590774712152/"
+import { Clock, Facebook, Instagram, MapPin } from "lucide-react";
+import Logo from "@/components/Logo";
+import {
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  SWIGGY_URL,
+  ZOMATO_URL,
+} from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-secondary-foreground pt-20 pb-8 px-6 border-t border-primary/20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
+    <footer className="border-t border-white/10 bg-[#120804] px-5 pb-8 pt-16 text-[#f8e9d4] md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-3">
         <div className="text-center md:text-left">
-          <div className="flex justify-center md:justify-start items-center gap-2 mb-6">
-            <Logo className="w-40 md:w-48 h-auto" color="#f8e9d4" />
-          </div>
-          <p className="font-body text-muted-foreground text-lg leading-relaxed max-w-xs mx-auto md:mx-0">
-            Waffles & Sandwiches · Delivering joy, one craving at a time.
+          <Logo className="mx-auto w-48 md:mx-0" />
+          <p className="mx-auto mt-5 max-w-xs font-body leading-relaxed text-[#f8e9d4]/75 md:mx-0">
+            Loaded waffle sandwiches from ₹119. Crave. Satisfy. Repeat.
+          </p>
+          <p className="mt-5 flex items-center justify-center gap-2 font-body font-bold text-[#f8e9d4]/85 md:justify-start">
+            <MapPin className="h-5 w-5 text-[#f5a623]" />
+            Palava City · Nilje · Dombivli East
+          </p>
+          <p className="mt-2 flex items-center justify-center gap-2 font-body font-bold text-[#f8e9d4]/85 md:justify-start">
+            <Clock className="h-5 w-5 text-[#f5a623]" />
+            Open 10am to 12am
           </p>
         </div>
 
         <div className="text-center md:text-left">
-          <h4 className="font-headline text-2xl mb-6 tracking-wider">QUICK LINKS</h4>
-          <ul className="space-y-4 font-body text-lg font-bold">
-            <li><a href="#menu" className="hover:text-primary transition-colors">MENU</a></li>
-            <li><a href="#about" className="hover:text-primary transition-colors">OUR STORY</a></li>
-            <li><a href="#why-us" className="hover:text-primary transition-colors">WHY CRAVISTON</a></li>
-            <li><a href={ZOMATO_URL} target="_blank" className="text-zomato hover:opacity-80 transition-opacity">ORDER ON ZOMATO</a></li>
-            <li><a href={SWIGGY_URL} target="_blank" className="text-swiggy hover:opacity-80 transition-opacity">ORDER ON SWIGGY</a></li>
+          <h4 className="font-headline text-2xl tracking-wider">QUICK LINKS</h4>
+          <ul className="mt-5 space-y-3 font-body font-bold">
+            <li>
+              <a href="#menu" className="transition hover:text-[#f5a623]">
+                Menu
+              </a>
+            </li>
+            <li>
+              <a href="#about" className="transition hover:text-[#f5a623]">
+                Our story
+              </a>
+            </li>
+            <li>
+              <a href="#why-us" className="transition hover:text-[#f5a623]">
+                Why Craviston
+              </a>
+            </li>
+            <li>
+              <a href="#reviews" className="transition hover:text-[#f5a623]">
+                Reviews
+              </a>
+            </li>
+            <li>
+              <a
+                href={ZOMATO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#ff8a94] transition hover:opacity-80"
+              >
+                Order on Zomato
+              </a>
+            </li>
+            <li>
+              <a
+                href={SWIGGY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#ffb27a] transition hover:opacity-80"
+              >
+                Order on Swiggy
+              </a>
+            </li>
           </ul>
         </div>
 
         <div className="text-center md:text-left">
-          <h4 className="font-headline text-2xl mb-6 tracking-wider">FIND US ON</h4>
-          <div className="flex justify-center md:justify-start gap-4 md:gap-6 flex-wrap">
-            <a href={ZOMATO_URL} target="_blank" className="bg-background/10 p-3 rounded-full hover:bg-zomato hover:text-white transition-all flex items-center justify-center">
-              <span className="font-headline text-xl px-2">ZOMATO</span>
+          <h4 className="font-headline text-2xl tracking-wider">FIND US ON</h4>
+          <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+            <a
+              href={ZOMATO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/[0.07] px-5 py-3 font-headline text-xl tracking-wide transition hover:bg-[#e23744]"
+            >
+              Zomato
             </a>
-            <a href={SWIGGY_URL} target="_blank" className="bg-background/10 p-3 rounded-full hover:bg-swiggy hover:text-white transition-all flex items-center justify-center">
-              <span className="font-headline text-xl px-2">SWIGGY</span>
+            <a
+              href={SWIGGY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/[0.07] px-5 py-3 font-headline text-xl tracking-wide transition hover:bg-[#fc8019]"
+            >
+              Swiggy
             </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="bg-background/10 p-4 rounded-full hover:bg-primary transition-all flex items-center justify-center">
-              <Instagram className="w-6 h-6" />
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Craviston on Instagram"
+              className="rounded-full bg-white/[0.07] p-3.5 transition hover:bg-[#f5a623] hover:text-[#2a1408]"
+            >
+              <Instagram className="h-6 w-6" />
             </a>
-            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="bg-background/10 p-4 rounded-full hover:bg-primary transition-all flex items-center justify-center">
-              <Facebook className="w-6 h-6" />
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Craviston on Facebook"
+              className="rounded-full bg-white/[0.07] p-3.5 transition hover:bg-[#f5a623] hover:text-[#2a1408]"
+            >
+              <Facebook className="h-6 w-6" />
             </a>
           </div>
+          <p className="mt-5 font-body font-bold text-[#f8e9d4]/75">
+            Instagram @craviston
+          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto pt-8 border-t border-primary/10 flex flex-col md:flex-row justify-between items-center gap-4 text-muted-foreground font-body font-bold text-sm">
+      <div className="mx-auto mt-14 flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 font-body text-sm font-bold text-[#f8e9d4]/60 md:flex-row">
         <p>© 2026 Craviston. All rights reserved.</p>
-        <p className="flex items-center gap-2">Made with hunger 🧇</p>
+        <p>Made with hunger in Palava City</p>
       </div>
     </footer>
-  )
+  );
 }

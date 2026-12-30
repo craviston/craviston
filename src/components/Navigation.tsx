@@ -1,144 +1,119 @@
+"use client";
 
-"use client"
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import Logo from "@/components/Logo";
+import { SWIGGY_URL, ZOMATO_URL } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-import { useState, useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import Logo from "@/components/Logo"
-import { Menu } from "lucide-react"
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
-
-const ZOMATO_URL = "https://www.zomato.com/mumbai/craviston-gokuldham?amp=1"
-const SWIGGY_URL = "https://www.swiggy.com/city/mumbai/craviston-palava-city-rest1395661"
-
-const NAV_LINKS = [
-  { name: "MENU", href: "#menu" },
-  { name: "OUR STORY", href: "#about" },
-  { name: "WHY US", href: "#why-us" },
-]
+const LINKS = [
+  { name: "Menu", href: "#menu" },
+  { name: "Our story", href: "#about" },
+  { name: "Why us", href: "#why-us" },
+  { name: "Reviews", href: "#reviews" },
+  { name: "Order", href: "#order" },
+];
 
 export default function Navigation() {
-  const [scrolled, setScrolled] = useState(false)
-  const [overBanner, setOverBanner] = useState(true)
-  const [open, setOpen] = useState(false)
-  const navRef = useRef<HTMLElement>(null)
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    let frame = 0
-
-    const update = () => {
-      frame = 0
-      setScrolled(window.scrollY > 50)
-
-      // The campaign banner is a dark band at the top of the page. While the
-      // fixed nav still sits on top of it the nav needs light text.
-      const banner = document.getElementById("campaign-banner")
-      if (banner) {
-        const navHeight = navRef.current?.offsetHeight ?? 80
-        setOverBanner(banner.getBoundingClientRect().bottom > navHeight - 8)
-      }
-    }
-
-    const handleScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-
-    update()
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    window.addEventListener("resize", handleScroll)
-    return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", handleScroll)
-      window.removeEventListener("resize", handleScroll)
-    }
-  }, [])
-
-  // A solid bar is dark, and the banner is dark, so the nav needs light text
-  // whenever it is over the banner and whenever it has turned into a solid bar.
-  const lightText = overBanner || scrolled
-
-  const NavContent = ({ mobile = false }) => (
-    <>
-      <div className={cn(
-        mobile ? "flex flex-col gap-6" : "hidden md:flex items-center gap-8",
-        "font-body font-bold text-sm tracking-widest transition-colors duration-300",
-        !mobile && (lightText ? "text-[#f8e9d4]" : "text-foreground")
-      )}>
-        {NAV_LINKS.map((link) => (
-          <a
-            key={link.name}
-            href={link.href}
-            onClick={() => setOpen(false)}
-            className="hover:text-primary transition-colors text-lg md:text-sm"
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
-      <div className={cn("flex gap-3", mobile ? "flex-col w-full" : "items-center")}>
-        <Button
-          className={cn(
-            "bg-zomato hover:bg-zomato/90 text-zomato-foreground font-headline text-lg px-6 py-6 rounded-full",
-            mobile && "w-full"
-          )}
-          onClick={() => {
-            window.open(ZOMATO_URL, "_blank")
-            setOpen(false)
-          }}
-        >
-          ORDER ON ZOMATO
-        </Button>
-        <Button
-          className={cn(
-            "bg-swiggy hover:bg-swiggy/90 text-swiggy-foreground font-headline text-lg px-6 py-6 rounded-full",
-            mobile && "w-full"
-          )}
-          onClick={() => {
-            window.open(SWIGGY_URL, "_blank")
-            setOpen(false)
-          }}
-        >
-          ORDER ON SWIGGY
-        </Button>
-      </div>
-    </>
-  )
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav
-      ref={navRef}
+    <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 flex items-center justify-between",
-        scrolled ? "bg-secondary/95 backdrop-blur-md py-3 shadow-lg" : "bg-transparent"
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        scrolled
+          ? "border-b border-white/10 bg-[#1c100a]/90 shadow-[0_10px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          : "bg-transparent"
       )}
     >
-      <a href="/" className="flex items-center gap-2 group">
-        <Logo
-          className="w-32 md:w-48 h-auto"
-          color={lightText ? "#f8e9d4" : "#432E27"}
-        />
-      </a>
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-10">
+        <a href="#top" aria-label="Craviston home" className="shrink-0">
+          <Logo className="w-36 md:w-44" />
+        </a>
 
-      {/* Desktop Navigation */}
-      <div className="hidden md:flex items-center gap-8">
-        <NavContent />
-      </div>
+        <div className="hidden items-center gap-8 lg:flex">
+          {LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="font-body text-sm font-extrabold uppercase tracking-widest text-[#f8e9d4]/85 transition hover:text-[#f5a623]"
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
 
-      {/* Mobile Navigation */}
-      <div className="md:hidden">
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className={cn("text-primary", lightText ? "text-[#f8e9d4]" : "text-foreground")}>
-              <Menu className="w-8 h-8" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="bg-secondary border-primary/20 p-8 flex flex-col items-center justify-center text-secondary-foreground">
-            <SheetTitle className="sr-only">Menu</SheetTitle>
-            <Logo className="w-48 h-auto mb-12" color="#f8e9d4" />
-            <NavContent mobile />
-          </SheetContent>
-        </Sheet>
-      </div>
-    </nav>
-  )
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={ZOMATO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#e23744] px-5 py-2.5 font-headline text-lg tracking-wide text-white shadow-[0_0_24px_rgba(226,55,68,0.45)] transition hover:scale-105 active:scale-95"
+          >
+            Zomato
+          </a>
+          <a
+            href={SWIGGY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#fc8019] px-5 py-2.5 font-headline text-lg tracking-wide text-white shadow-[0_0_24px_rgba(252,128,25,0.45)] transition hover:scale-105 active:scale-95"
+          >
+            Swiggy
+          </a>
+        </div>
+
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+          className="rounded-full border border-white/15 bg-white/5 p-2.5 text-[#f8e9d4] lg:hidden"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="border-t border-white/10 bg-[#1c100a]/97 px-6 py-6 backdrop-blur-xl lg:hidden">
+          <div className="flex flex-col gap-4">
+            {LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="font-headline text-3xl tracking-wide text-[#f8e9d4]"
+              >
+                {link.name}
+              </a>
+            ))}
+            <div className="mt-2 grid grid-cols-2 gap-3">
+              <a
+                href={ZOMATO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#e23744] py-3 text-center font-headline text-xl text-white"
+              >
+                Zomato
+              </a>
+              <a
+                href={SWIGGY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#fc8019] py-3 text-center font-headline text-xl text-white"
+              >
+                Swiggy
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
 }

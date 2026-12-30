@@ -4,49 +4,71 @@
 
 @layer base {
   :root {
-    --background: 35 68% 90%; /* #f8e9d4 Peach Cream */
-    --foreground: 15 27% 21%; /* #432E27 Deep Mocha */
-    --card: 35 68% 95%;
-    --card-foreground: 15 27% 21%;
-    --popover: 35 68% 90%;
-    --popover-foreground: 15 27% 21%;
-    --primary: 14 69% 49%; /* #D44D25 Burnt Orange */
-    --primary-foreground: 35 68% 90%;
-    --secondary: 15 27% 21%;
-    --secondary-foreground: 35 68% 90%;
-    --muted: 35 30% 80%;
-    --muted-foreground: 15 27% 40%;
-    --accent: 14 69% 49%;
-    --accent-foreground: 35 68% 90%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 15 27% 21% / 0.1;
-    --input: 15 27% 21% / 0.1;
-    --ring: 14 69% 49%;
-    --radius: 0.75rem;
-  }
-  .dark {
-    --background: 15 27% 21%;
+    --background: 20 55% 5%;
     --foreground: 35 68% 90%;
+    --card: 20 45% 9%;
+    --card-foreground: 35 68% 90%;
+    --popover: 20 45% 9%;
+    --popover-foreground: 35 68% 90%;
     --primary: 14 69% 49%;
     --primary-foreground: 35 68% 90%;
-    --border: 35 68% 90% / 0.1;
+    --secondary: 15 40% 12%;
+    --secondary-foreground: 35 68% 90%;
+    --muted: 20 35% 16%;
+    --muted-foreground: 35 45% 78%;
+    --accent: 37 92% 55%;
+    --accent-foreground: 20 55% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 68% 90% / 0.12;
+    --input: 35 68% 90% / 0.14;
+    --ring: 37 92% 55%;
+    --radius: 0.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #160b06;
+  }
+
+  ::selection {
+    background: #f5a623;
+    color: #2a1408;
   }
 }
 
 @layer utilities {
   .text-shadow-glow {
-    text-shadow: 0 0 10px rgba(212, 77, 37, 0.4);
+    text-shadow: 0 0 18px rgba(245, 166, 35, 0.45);
   }
+
   .bg-grid-white {
-    background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
   }
 }
 
 @keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .ticker-wrap {
@@ -56,13 +78,44 @@
 
 .ticker-content {
   display: inline-block;
-  animation: ticker 60s linear infinite;
+  animation: ticker 45s linear infinite;
+  will-change: transform;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(13deg);
+  }
+}
+
+@keyframes floaty-alt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-7deg);
+  }
+}
+
+.float-slow {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: floaty-alt 9s ease-in-out infinite;
 }
 
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll.active {
@@ -74,7 +127,25 @@
   user-select: none;
   pointer-events: none;
   z-index: 0;
-  font-family: 'Bebas Neue', sans-serif;
-  opacity: 0.05;
+  font-family: "Bebas Neue", sans-serif;
   line-height: 1;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-content,
+  .float-slow,
+  .float-slower {
+    animation: none;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
