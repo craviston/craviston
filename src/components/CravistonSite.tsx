@@ -373,7 +373,7 @@ export default function CravistonSite() {
     "rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 px-6 py-3.5 font-black text-[#fff3e2] transition hover:scale-[1.03] hover:bg-white/10";
 
   return (
-    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden overflow-x-clip text-[#fff3e2]">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden overflow-x-clip text-[#fff3e2] [touch-action:pan-y_pinch-zoom]">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0"
@@ -549,7 +549,7 @@ export default function CravistonSite() {
 
             <div
               aria-hidden="true"
-              className="mt-14 max-w-full overflow-hidden rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 py-2.5"
+              className="mt-14 max-w-full overflow-clip rounded-full border border-[rgba(255,179,71,0.28)] bg-white/5 py-2.5 [contain:paint]"
             >
               <div className="anim-marquee font-display flex w-max gap-8 whitespace-nowrap text-xl tracking-wider text-[#ffb347]">
                 {[0, 1].map((copy) => (

@@ -33,6 +33,7 @@
     overflow-x: clip;
     max-width: 100%;
     overscroll-behavior-x: none;
+    touch-action: pan-y pinch-zoom;
   }
 
   body {
@@ -45,6 +46,7 @@
     overflow-x: hidden;
     overflow-x: clip;
     overscroll-behavior-x: none;
+    touch-action: pan-y pinch-zoom;
   }
 
   img {
@@ -62,6 +64,7 @@
   select,
   textarea {
     outline: none;
+    touch-action: manipulation;
   }
 
   button:focus-visible,
