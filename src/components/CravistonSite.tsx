@@ -607,6 +607,30 @@ export default function CravistonSite() {
                 Build my enquiry
               </button>
             </section>
+
+            <section className="glass mt-16 rounded-[18px] p-6 sm:p-8">
+              <h2 className="font-display text-4xl">
+                Waffles in Nilje, Palava City and Dombivli East
+              </h2>
+              <p className="mt-3 max-w-3xl leading-relaxed text-[#d8bfa4]">
+                Craviston is a pure veg cloud kitchen in Nilje, Palava City,
+                Dombivli East 421204, making loaded waffle sandwiches from
+                ₹119. Open every day from 10am to 12am, order on Zomato and
+                Swiggy for delivery to Nilje, Palava City and nearby Dombivli
+                East areas.
+              </p>
+              <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-extrabold">
+                <a href="/waffles-in-nilje" className="text-[#ffb347] hover:underline">
+                  Waffles in Nilje
+                </a>
+                <a href="/waffles-in-palava-city" className="text-[#ffb347] hover:underline">
+                  Waffles in Palava City
+                </a>
+                <a href="/waffles-in-dombivli" className="text-[#ffb347] hover:underline">
+                  Waffles in Dombivli
+                </a>
+              </nav>
+            </section>
           </>
         )}
 
